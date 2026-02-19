@@ -6,7 +6,7 @@
 /*   By: migusant <migusant@student.42lisboa.com    +#+  +:+       +#+        */
 /*                                                +#+#+#+#+#+   +#+           */
 /*   Created: 2026/01/21 19:52:17 by mario             #+#    #+#             */
-/*   Updated: 2026/02/17 14:01:57 by migusant         ###   ########.fr       */
+/*   Updated: 2026/02/19 18:42:10 by migusant         ###   ########.fr       */
 /*                                                                            */
 /* ************************************************************************** */
 
@@ -115,6 +115,7 @@ void	add_token(t_token **head, t_token *new_token);
 
 // lexer_checks.c
 int		is_whitespace(char c);
+int		is_only_whitespace(char *str);
 int		is_special_char(char c);
 
 // lexer_utils.c
@@ -129,6 +130,7 @@ int		check_syntax(void);
 
 // parser.c
 void	add_cmd_to_list(t_cmd **head, t_cmd *new_cmd);
+void	remove_empty_word_tokens(void);
 int		parser(void);
 
 // parser_utils.c
@@ -142,6 +144,9 @@ void	mark_heredoc_expansion(t_token *tokens);
 
 // parser_split_apply.c
 void	apply_word_split(t_token **tokens);
+
+// parser_split_apply_utils.c
+char	**split_quote_aware(char *str);
 
 // expander.c
 char	*expand_token(char *token);
